@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futuristic HUD Sci-Fi Circle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #030a0e;
+      font-family: 'Share Tech Mono', monospace;
+      overflow: hidden;
+    }
+
+    /* Sci-Fi Grid Background Pattern */
+   
+    /* Glow utilities */
+    .glow-cyan {
+      filter: drop-shadow(0px 0px 8px rgba(0, 255, 204, 0.8)) drop-shadow(0px 0px 20px rgba(0, 255, 204, 0.4));
+    }
+    .glow-text {
+      text-shadow: 0 0 8px rgba(0, 255, 204, 0.8), 0 0 16px rgba(0, 255, 204, 0.4);
+    }
+
+    /* Rotation Animations */
+    .rotate-cw-slow {
+      animation: spinCW 45s linear infinite;
+    }
+    .rotate-ccw-medium {
+      animation: spinCCW 25s linear infinite;
+    }
+    .rotate-cw-fast {
+      animation: spinCW 14s linear infinite;
+    }
+    .rotate-ccw-fast {
+      animation: spinCCW 10s linear infinite;
+    }
+    .rotate-cw-superfast {
+      animation: spinCW 6s linear infinite;
+    }
+    .pulse-glow {
+      animation: hudPulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes spinCW {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCCW {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-360deg); }
+    }
+
+    @keyframes hudPulse {
+      0% { opacity: 0.75; filter: drop-shadow(0 0 5px rgba(0, 255, 204, 0.5)); }
+      100% { opacity: 1; filter: drop-shadow(0 0 15px rgba(0, 255, 204, 0.95)); }
+    }
+
+    /* Interactive state */
+    .paused {
+      animation-play-state: paused !important;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00ffcc44;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="w-screen h-screen flex flex-col items-center justify-center bg-grid select-none text-[#00ffcc]">
+
+  <!-- Top Decorative Header -->
+  <!-- <header class="absolute top-6 left-8 right-8 flex justify-between items-center border-b border-[#00ffcc33] pb-3 pointer-events-none">
+    <div class="flex items-center space-x-3">
+      <div class="w-3 h-3 bg-[#00ffcc] rounded-full animate-ping"></div>
+      <span class="font-['Orbitron'] text-xs tracking-[0.3em] uppercase text-[#00ffcc] font-bold">SYSTEM ACTIVE // HUD_V4.8</span>
+    </div>
+    <div class="text-xs text-[#00ffcc88] hidden md:block">
+      SEC_LEVEL: 09 &nbsp;|&nbsp; FREQ: 142.80 MHz &nbsp;|&nbsp; COORD: 34.02°N 118.24°W
+    </div>
+  </header> -->
+
+  <!-- Main Container -->
+  <div class="relative w-[340px] h-[340px] sm:w-[500px] sm:h-[500px] md:w-[650px] md:h-[650px] flex items-center justify-center">
+    
+    <!-- Outer Decorative Ambient Glow Layer -->
+    <div class="absolute inset-0 rounded-full bg-[#00ffcc05] border border-[#00ffcc15] pointer-events-none"></div>
+
+    <!-- Main SVG Layer with precise concentric rings -->
+    <svg id="hud-svg" class="w-full h-full glow-cyan transition-transform duration-700 ease-out" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Gradients -->
+        <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00ffcc" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#0088aa" stop-opacity="0.3" />
+        </linearGradient>
+      </defs>
+
+      <!-- 1. OUTMOST TICK RING (Slow Clockwise) -->
+      <g class="rotate-cw-slow" transform-origin="400 400">
+        <circle cx="400" cy="400" r="370" fill="none" stroke="#00ffcc22" stroke-width="1" />
+        <circle cx="400" cy="400" r="370" fill="none" stroke="#00ffcc" stroke-width="2" stroke-dasharray="10 40 2 40 1 40 40 20" />
+        <circle cx="400" cy="400" r="362" fill="none" stroke="#00ffcc44" stroke-width="1" stroke-dasharray="4 8" />
+        <!-- Corner Accent Marks -->
+        <path d="M 400 20 L 400 35 M 400 760 L 400 780 M 20 400 L 35 400 M 760 400 L 780 400" stroke="#00ffcc" stroke-width="3" />
+      </g>
+
+      <!-- 2. OUTER HEAVY SEGMENTED RING (Counter-Clockwise) -->
+      <g class="rotate-ccw-medium" transform-origin="400 400">
+        <!-- Thick Segment Arcs -->
+        <circle cx="400" cy="400" r="330" fill="none" stroke="#00ffcc" stroke-width="4" stroke-dasharray="120 45 280 30 180 50" opacity="0.85" />
+        <!-- Step Notch Accents -->
+        <path d="M 330 75 A 330 330 0 0 1 470 75 L 480 60 A 345 345 0 0 0 320 60 Z" fill="#00ffcc" opacity="0.9" />
+        <path d="M 330 725 A 330 330 0 0 0 470 725 L 480 740 A 345 345 0 0 1 320 740 Z" fill="#00ffcc" opacity="0.9" />
+        <!-- Micro Ticks -->
+        <circle cx="400" cy="400" r="342" fill="none" stroke="#00ffcc77" stroke-width="2" stroke-dasharray="2 12" />
+      </g>
+
+      <!-- 3. MIDDLE TECHNICAL DATA RING (Clockwise Fast) -->
+      <g class="rotate-cw-fast" transform-origin="400 400">
+        <circle cx="400" cy="400" r="280" fill="none" stroke="#00ffccaa" stroke-width="1.5" stroke-dasharray="200 20 40 20 90 30" />
+        <circle cx="400" cy="400" r="270" fill="none" stroke="#00ffcc33" stroke-width="8" stroke-dasharray="5 15" />
+        
+        <!-- Arc Extensions with Blocks -->
+        <path d="M 400 120 A 280 280 0 0 1 615 220" fill="none" stroke="#00ffcc" stroke-width="6" stroke-linecap="round" />
+        <path d="M 400 680 A 280 280 0 0 1 185 580" fill="none" stroke="#00ffcc" stroke-width="6" stroke-linecap="round" />
+
+        <!-- Fine Tech Text Dots & Markers inside ring -->
+        <circle cx="400" cy="120" r="4" fill="#00ffcc" />
+        <circle cx="615" cy="220" r="4" fill="#00ffcc" />
+        <circle cx="400" cy="680" r="4" fill="#00ffcc" />
+        <circle cx="185" cy="580" r="4" fill="#00ffcc" />
+      </g>
+
+      <!-- 4. INNER ROTATING DASH & SLOTS RING (Counter-Clockwise Fast) -->
+      <g class="rotate-ccw-fast" transform-origin="400 400">
+        <circle cx="400" cy="400" r="210" fill="none" stroke="#00ffcc" stroke-width="3" stroke-dasharray="80 15 10 15 40 15" />
+        <circle cx="400" cy="400" r="195" fill="none" stroke="#00ffcc55" stroke-width="1" stroke-dasharray="4 4" />
+        
+        <!-- Inner Bracket Arcs -->
+        <path d="M 235 300 A 195 195 0 0 1 235 500" fill="none" stroke="#00ffcc" stroke-width="4" />
+        <path d="M 565 300 A 195 195 0 0 1 565 500" fill="none" stroke="#00ffcc" stroke-width="4" />
+      </g>
+
+      <!-- 5. INMOST RING WITH RADIAL TICKS (Clockwise Super Fast) -->
+      <g class="rotate-cw-superfast" transform-origin="400 400">
+        <circle cx="400" cy="400" r="140" fill="none" stroke="#00ffcc" stroke-width="2" stroke-dasharray="6 6" />
+        <circle cx="400" cy="400" r="128" fill="none" stroke="#00ffcc44" stroke-width="1" />
+      </g>
+
+      <!-- 6. CENTER HEXAGON EMBLEM WITH "DH" BRANDING (Pulsing / Static Center) -->
+      <g class="pulse-glow" transform-origin="400 400">
+        <!-- Inner Fine Gear Ring -->
+        <circle cx="400" cy="400" r="95" fill="none" stroke="#00ffccaa" stroke-width="1.5" stroke-dasharray="30 10" />
+        <circle cx="400" cy="400" r="75" fill="none" stroke="#00ffcc33" stroke-width="1" />
+
+        <!-- Outer Hexagon -->
+        <polygon points="400,320 465,357.5 465,432.5 400,470 335,432.5 335,357.5" 
+                 fill="#03141a" stroke="#00ffcc" stroke-width="3.5" />
+        
+        <!-- Inner Hexagon Frame -->
+        <polygon points="400,328 458,361.5 458,428.5 400,462 342,428.5 342,361.5" 
+                 fill="none" stroke="#00ffcc66" stroke-width="1.5" />
+
+        <!-- "DH" Core Branding Text -->
+        <text x="400" y="412" 
+              font-family="'Orbitron', sans-serif" 
+              font-size="34" 
+              font-weight="900" 
+              fill="#00ffcc" 
+              text-anchor="middle" 
+              dominant-baseline="middle" 
+              letter-spacing="4"
+              class="glow-text">DH</text>
+
+        <!-- Bracket Accents on Hexagon Sides -->
+        <path d="M 320 380 L 310 380 L 310 420 L 320 420" fill="none" stroke="#00ffcc" stroke-width="2" />
+        <path d="M 480 380 L 490 380 L 490 420 L 480 420" fill="none" stroke="#00ffcc" stroke-width="2" />
+      </g>
+    </svg>
+
+    <!-- Overlay HUD Text Blocks (Positioned around HUD like image) -->
+ 
+
+  <!-- Interactive Control Panel at Bottom -->
+
+
+  <!-- JavaScript Logic for Interactive Controls -->
+  <!-- <script>
+    let isPaused = false;
+    let isBoosted = false;
+    let colorIndex = 0;
+
+    const colors = [
+      { primary: '#00ffcc', shadow: 'rgba(0, 255, 204, 0.8)' },  /* Cyan */
+      { primary: '#ff0055', shadow: 'rgba(255, 0, 85, 0.8)' },   /* Neon Red/Pink */
+      { primary: '#ffaa00', shadow: 'rgba(255, 170, 0, 0.8)' },  /* Amber Gold */
+      { primary: '#0099ff', shadow: 'rgba(0, 153, 255, 0.8)' }   /* Deep Blue */
+    ];
+
+    function toggleRotation() {
+      const svg = document.getElementById('hud-svg');
+      const btn = document.getElementById('btn-pause');
+      const animatedElements = svg.querySelectorAll('.rotate-cw-slow, .rotate-ccw-medium, .rotate-cw-fast, .rotate-ccw-fast, .rotate-cw-superfast');
+      
+      isPaused = !isPaused;
+      animatedElements.forEach(el => {
+        if (isPaused) {
+          el.classList.add('paused');
+        } else {
+          el.classList.remove('paused');
+        }
+      });
+
+      btn.innerText = isPaused ? 'RESUME MOTION' : 'PAUSE MOTION';
+      btn.style.borderColor = isPaused ? '#ff0055' : '#00ffcc88';
+      btn.style.color = isPaused ? '#ff0055' : '#00ffcc';
+    }
+
+    function toggleSpeed() {
+      const svg = document.getElementById('hud-svg');
+      const btn = document.getElementById('btn-speed');
+      isBoosted = !isBoosted;
+
+      const elements = [
+        { selector: '.rotate-cw-slow', normal: '45s', fast: '10s' },
+        { selector: '.rotate-ccw-medium', normal: '25s', fast: '6s' },
+        { selector: '.rotate-cw-fast', normal: '14s', fast: '3s' },
+        { selector: '.rotate-ccw-fast', normal: '10s', fast: '2s' },
+        { selector: '.rotate-cw-superfast', normal: '6s', fast: '1s' }
+      ];
+
+      elements.forEach(item => {
+        const el = svg.querySelector(item.selector);
+        if (el) {
+          el.style.animationDuration = isBoosted ? item.fast : item.normal;
+        }
+      });
+
+      btn.innerText = isBoosted ? 'NORMAL SPEED' : 'BOOST SPEED';
+    }
+
+    function changeTheme() {
+      colorIndex = (colorIndex + 1) % colors.length;
+      const theme = colors[colorIndex];
+      
+      document.body.style.color = theme.primary;
+      
+      // Update SVG Stroke and Fill Colors
+      const svg = document.getElementById('hud-svg');
+      const elementsWithStroke = svg.querySelectorAll('[stroke]');
+      const elementsWithFill = svg.querySelectorAll('[fill]');
+
+      elementsWithStroke.forEach(el => {
+        const strokeVal = el.getAttribute('stroke');
+        if (strokeVal && strokeVal.startsWith('#00ffcc')) {
+          const alpha = strokeVal.replace('#00ffcc', '');
+          el.setAttribute('stroke', theme.primary + alpha);
+        }
+      });
+
+      elementsWithFill.forEach(el => {
+        const fillVal = el.getAttribute('fill');
+        if (fillVal && fillVal.startsWith('#00ffcc')) {
+          const alpha = fillVal.replace('#00ffcc', '');
+          el.setAttribute('fill', theme.primary + alpha);
+        }
+      });
+
+      // Update Text Glowing & Colors
+      const dhText = svg.querySelector('text');
+      if (dhText) dhText.setAttribute('fill', theme.primary);
+
+      const buttons = document.querySelectorAll('footer button');
+      buttons.forEach(btn => {
+        btn.style.color = theme.primary;
+        btn.style.borderColor = theme.primary + '88';
+      });
+    }
+  </script> -->
+</body>
+</html>
